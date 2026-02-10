@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine’s Invitation</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #ffe6ea;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      width: 350px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      animation: pop 0.7s ease;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      color: #ff5c8a;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    p { color: #333; }
+
+    button {
+      background: #ff5c8a;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      margin: 5px;
+    }
+    button:hover { background: #ff2e6d; }
+
+    .gray {
+      background: #999;
+    }
+    .gray:hover { background: #777; }
+
+    /* Floating hearts */
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      color: #ff5c8a;
+      font-size: 20px;
+      opacity: 0.7;
+      animation: floatUp 4s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-200px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts" id="hearts"></div>
+
+  <div class="card" id="card">
+    <h1>Hi Chameme 💖</h1>
+    <p>Will you be my Valentine?</p>
+    <button onclick="sayYes()">Yes 💕</button>
+    <button onclick="firstNo()" class="gray">No 😢</button>
+  </div>
+
+  <script>
+    function sayYes() {
+      document.getElementById('card').innerHTML = `
+        <h1>YAY!!! 💘</h1>
+        <p>You said yes! I’m so happy right now 😭💕</p>
+        <p>Prepare for the cutest Valentine’s date ever 😳💖</p>
+      `;
+    }
+
+    function firstNo() {
+      document.getElementById('card').innerHTML = `
+        <h1>But... why? 😭</h1>
+        <p>I made this with so much love...</p>
+        <button onclick="sayYes()">Fine... yes 💕</button>
+        <button onclick="secondNo()" class="gray">Still no 😢</button>
+      `;
+    }
+
+    function secondNo() {
+      document.getElementById('card').innerHTML = `
+        <h1>Don't you love me anymore? 💔</h1>
+        <p>I’m actually crying real tears rn 😭</p>
+        <button onclick="sayYes()">Okay fine... I love you 💕</button>
+        <button onclick="finalNo()" class="gray">No... 😭</button>
+      `;
+    }
+
+    function finalNo() {
+      document.getElementById('card').innerHTML = `
+        <h1>THIS IS SO DRAMATIC 😭💔</h1>
+        <p>I'll just be here... heartbroken... alone... in the dark... 😢</p>
+        <p>Are you SURE you don’t want to be my Valentine?</p>
+        <button onclick="sayYes()">Okay okay FINE 😤💕</button>
+      `;
+    }
+
+    /* Floating Hearts */
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerText = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.top = '100vh';
+      heart.style.fontSize = (20 + Math.random() * 20) + 'px';
+      document.getElementById('hearts').appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
